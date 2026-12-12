@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join TeamConnect</title>
+    <title>TeamConnect | Register</title>
 
     <style>
         * {
@@ -15,75 +15,140 @@
         }
 
         body {
-            background: #f5f6ff;
-            color: #252b50;
+            background: #f6f5ff;
+            color: #172554;
         }
 
         nav {
             background: white;
-            padding: 20px 7%;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px #ddd;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
         }
 
         .logo {
-            font-size: 27px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
             font-weight: bold;
-            color: #5145cd;
         }
 
-        nav a {
+        .logo-icon {
+            background: linear-gradient(135deg, #172554, #7c3aed);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .logo-name {
+            color: #172554;
+        }
+
+        .logo-name span {
+            color: #6d28d9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
             text-decoration: none;
-            color: #333;
-            margin-left: 25px;
-            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6d28d9;
+        }
+
+        .nav-links .login-link {
+            background: #6d28d9;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 8px;
         }
 
         .hero {
             text-align: center;
-            padding: 45px 20px;
-            background: #e9eaff;
+            padding: 45px 20px 30px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
 
         .hero h1 {
-            font-size: 36px;
+            font-size: 34px;
             margin-bottom: 12px;
+            color: #172554;
+        }
+
+        .hero h1 span {
+            color: #6d28d9;
         }
 
         .hero p {
-            color: #666;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         .form-container {
-            max-width: 750px;
-            margin: 40px auto;
-            padding: 35px;
+            max-width: 780px;
+            width: 90%;
+            margin: 15px auto 60px;
+            padding: 38px;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px #ddd;
+            border-radius: 19px;
+            box-shadow: 0 8px 30px rgba(55,40,100,0.08);
+            border: 1px solid #eee9ff;
         }
 
-        .form-container h2 {
-            margin-bottom: 10px;
+        .form-heading {
+            margin-bottom: 28px;
         }
 
-        .form-container > p {
-            color: #777;
-            margin-bottom: 25px;
+        .form-heading h2 {
+            color: #172554;
+            font-size: 22px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         form {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 21px;
         }
 
         .field {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
         .field.full {
@@ -93,60 +158,112 @@
         label {
             font-weight: bold;
             font-size: 14px;
+            color: #334155;
+        }
+
+        .required {
+            color: #dc2626;
         }
 
         input, select {
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
             width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd6fe;
+            border-radius: 9px;
+            font-size: 14px;
+            color: #172554;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+        .hint {
+            color: #94a3b8;
+            font-size: 12px;
         }
 
         .btn {
             grid-column: 1 / -1;
-            padding: 14px;
-            background: #5145cd;
+            padding: 15px;
+            background: linear-gradient(135deg, #6d28d9, #7c3aed);
             color: white;
             border: none;
-            border-radius: 7px;
-            font-size: 16px;
+            border-radius: 9px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .btn:hover {
-            background: #3930a0;
+            background: #4c1d95;
+            transform: translateY(-2px);
         }
 
         #message {
             grid-column: 1 / -1;
             text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #6d28d9;
+            text-decoration: none;
             font-weight: bold;
         }
 
-        footer {
-            background: #182848;
-            color: white;
-            text-align: center;
-            padding: 20px;
+        .login-text a:hover {
+            text-decoration: underline;
         }
 
-        @media(max-width: 600px) {
+        footer {
+            background: #172554;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 23px 15px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
             nav {
-                flex-direction: column;
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
                 gap: 15px;
             }
 
-            nav a {
-                margin: 0 8px;
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .form-container {
+                width: 92%;
+                padding: 25px 20px;
             }
 
             form {
                 grid-template-columns: 1fr;
             }
 
-            .field.full, .btn, #message {
+            .field.full,
+            .btn,
+            #message {
                 grid-column: 1;
             }
         }
@@ -155,95 +272,136 @@
 
 <body>
 
-    <nav>
-        <div class="logo">TeamConnect</div>
-        <div>
-            <a href="/">Home</a>
-            <a href="/projects">Projects</a>
-            <a href="/register">Register</a>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <h1>Join TeamConnect</h1>
-        <p>Create your student account and start collaborating.</p>
-    </section>
-
-    <div class="form-container">
-        <h2>Create Student Account</h2>
-        <p>Enter your details to join the student collaboration platform.</p>
-
-        <form id="registerForm" action="/register" method="post">
-
-            <div class="field">
-                <label>Full Name *</label>
-                <input type="text" name="fullName"
-                       placeholder="Enter your name" required>
-            </div>
-
-            <div class="field">
-                <label>Email Address *</label>
-                <input type="email" name="email"
-                       placeholder="Enter your email" required>
-            </div>
-
-            <div class="field">
-                <label>Department *</label>
-                <select name="department" required>
-                    <option value="">Select Department</option>
-                    <option>Information Technology</option>
-                    <option>Computer Science</option>
-                    <option>Electronics and Communication</option>
-                    <option>Electrical and Electronics</option>
-                    <option>Mechanical Engineering</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Create Password *</label>
-                <input type="password" name="password"
-                       id="password" placeholder="Enter password"
-                       required minlength="8">
-            </div>
-
-            <div class="field">
-                <label>Confirm Password *</label>
-                <input type="password" id="confirmPassword"
-                       placeholder="Confirm password" required minlength="8">
-            </div>
-
-            <button type="submit" class="btn">Create Account</button>
-
-            <p id="message" role="alert"
-   th:if="${message != null}"
-   th:text="${message}"
-   style="color: green; font-weight: bold;">
-</p>
-
-        </form>
+<nav>
+    <div class="logo">
+        <div class="logo-icon">TC</div>
+        <div class="logo-name">Team<span>Connect</span></div>
     </div>
 
-    <footer>
-        <p>© 2026 TeamConnect | Student Project Collaboration Platform</p>
-    </footer>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/login}" class="login-link">Login →</a>
+    </div>
+</nav>
 
-    <script>
-        document.getElementById("registerForm").addEventListener("submit", function(event) {
+<section class="hero">
+    <div class="hero-label">JOIN OUR COMMUNITY</div>
+    <h1>Join <span>TeamConnect</span></h1>
+    <p>Create your student account and start collaborating with other students.</p>
+</section>
 
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
-            const message = document.getElementById("message");
+<main class="form-container">
 
-            if (password !== confirmPassword) {
-                event.preventDefault();
-                message.style.color = "red";
-                message.textContent = "Passwords do not match!";
-            }
+    <div class="form-heading">
+        <h2>Create Student Account</h2>
+        <p>Enter your details to become a part of the TeamConnect community.</p>
+    </div>
 
-        });
-    </script>
+    <form id="registerForm"
+          th:action="@{/register}"
+          method="post">
+
+        <div class="field">
+            <label for="fullName">
+                Full Name <span class="required">*</span>
+            </label>
+            <input type="text"
+                   id="fullName"
+                   name="fullName"
+                   placeholder="Enter your full name"
+                   required>
+        </div>
+
+        <div class="field">
+            <label for="email">
+                Email Address <span class="required">*</span>
+            </label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email address"
+                   required>
+        </div>
+
+        <div class="field">
+            <label for="department">
+                Department <span class="required">*</span>
+            </label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics and Communication">Electronics and Communication</option>
+                <option value="Electrical and Electronics">Electrical and Electronics</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="password">
+                Create Password <span class="required">*</span>
+            </label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Create your password"
+                   required
+                   minlength="8">
+            <span class="hint">Minimum 8 characters.</span>
+        </div>
+
+        <div class="field full">
+            <label for="confirmPassword">
+                Confirm Password <span class="required">*</span>
+            </label>
+            <input type="password"
+                   id="confirmPassword"
+                   placeholder="Re-enter your password"
+                   required
+                   minlength="8">
+        </div>
+
+        <button type="submit" class="btn">
+            Create Account →
+        </button>
+
+        <p id="message"
+           role="alert"
+           th:if="${message != null}"
+           th:text="${message}"
+           style="color: #16a34a;">
+        </p>
+
+    </form>
+
+    <p class="login-text">
+        Already have an account?
+        <a th:href="@{/login}">Login here</a>
+    </p>
+
+</main>
+
+<footer>
+    <p>© 2026 TeamConnect | Student Project Collaboration Platform</p>
+</footer>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("message");
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+
+            message.style.color = "#dc2626";
+            message.textContent = "Passwords do not match!";
+        }
+    });
+</script>
 
 </body>
 </html>
-

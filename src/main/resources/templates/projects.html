@@ -15,57 +15,127 @@
         }
 
         body {
-            background: #f5f7ff;
-            color: #222;
+            background: #f6f5ff;
+            color: #172554;
         }
 
         nav {
             background: white;
-            padding: 20px 7%;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px #ddd;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .logo {
-            font-size: 27px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
             font-weight: bold;
-            color: #5145cd;
         }
 
-        nav a {
+        .logo-icon {
+            background: linear-gradient(135deg, #172554, #7c3aed);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .logo-name {
+            color: #172554;
+        }
+
+        .logo-name span {
+            color: #6d28d9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
             text-decoration: none;
-            color: #333;
-            margin-left: 25px;
-            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
-        nav .logout {
-            color: #d32f2f;
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6d28d9;
+        }
+
+        .nav-links .logout {
+            background: #6d28d9;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
         }
 
         .hero {
+            padding: 75px 20px;
             text-align: center;
-            padding: 55px 20px;
-            background: #e9eaff;
+            background: linear-gradient(120deg, #ede9fe, #f5f3ff, #e0e7ff);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: white;
+            color: #6d28d9;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-size: 36px;
-            color: #242c55;
-            margin-bottom: 15px;
+            font-size: 40px;
+            margin-bottom: 17px;
+            color: #172554;
+        }
+
+        .hero h1 span {
+            color: #6d28d9;
         }
 
         .hero p {
-            color: #666;
-            font-size: 17px;
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
         }
 
         .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 40px 20px;
+            max-width: 1150px;
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 26px;
+            margin-bottom: 9px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 14px;
         }
 
         .filters {
@@ -75,88 +145,157 @@
             flex-wrap: wrap;
         }
 
-        input, select {
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
+        .filters input,
+        .filters select {
+            padding: 15px;
+            border: 1px solid #ddd6fe;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+            outline: none;
             flex: 1;
-            min-width: 200px;
+            min-width: 220px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+        .message {
+            padding: 14px 18px;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-weight: bold;
         }
 
         .project-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
         }
 
         .project-card {
             background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            padding: 27px;
+            border-radius: 17px;
+            border: 1px solid #eee9ff;
+            box-shadow: 0 5px 20px rgba(55,40,100,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
         }
 
-        .project-card h2 {
-            color: #343b70;
-            margin-bottom: 12px;
-            font-size: 21px;
-        }
-
-        .project-card p {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 12px;
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(55,40,100,0.12);
         }
 
         .category {
             display: inline-block;
-            background: #e9eaff;
-            color: #5145cd;
-            padding: 7px 12px;
+            align-self: flex-start;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 8px 13px;
             border-radius: 20px;
-            font-size: 13px;
-            margin-bottom: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .project-card h2 {
+            color: #172554;
+            margin-bottom: 13px;
+            font-size: 21px;
+            line-height: 1.4;
+        }
+
+        .project-card .description {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .member-info {
+            padding: 14px;
+            background: #f8f7ff;
+            border-radius: 10px;
+            color: #475569;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .member-info strong {
+            color: #5b21b6;
         }
 
         .btn {
-            display: inline-block;
-            padding: 11px 18px;
-            background: #5145cd;
+            width: 100%;
+            padding: 13px 18px;
+            background: linear-gradient(135deg, #6d28d9, #7c3aed);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 9px;
             cursor: pointer;
-            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
         }
 
         .btn:hover {
-            background: #3930a0;
+            background: #4c1d95;
         }
 
-        #noResults {
+        .empty-projects {
             display: none;
             text-align: center;
-            color: #777;
-            margin-top: 30px;
+            background: white;
+            padding: 45px 20px;
+            border-radius: 15px;
+            color: #64748b;
+            margin-top: 25px;
         }
 
         footer {
-            background: #182848;
-            color: white;
+            background: #172554;
+            color: #e2e8f0;
             text-align: center;
-            padding: 20px;
-            margin-top: 40px;
+            padding: 25px 15px;
+            margin-top: 65px;
+            font-size: 14px;
         }
 
-        @media(max-width: 600px) {
+        @media(max-width: 700px) {
             nav {
-                flex-direction: column;
-                gap: 15px;
+                justify-content: center;
             }
 
-            nav a {
-                margin: 0 8px;
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 55px 18px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
             }
         }
     </style>
@@ -164,30 +303,43 @@
 
 <body>
 
-
 <nav>
-    <div class="logo">TeamConnect</div>
-    <div>
+    <div class="logo">
+        <div class="logo-icon">TC</div>
+        <div class="logo-name">Team<span>Connect</span></div>
+    </div>
+
+    <div class="nav-links">
         <a th:href="@{/}">Home</a>
-        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/projects}" class="active">Projects</a>
         <a th:href="@{/create-project}">Create Project</a>
         <a th:href="@{/my-projects}">My Projects</a>
         <a th:href="@{/profile}">Profile</a>
-        <a th:href="@{/logout}" class="logout">Logout</a>
+        <a th:href="@{/logout}" class="logout">Logout →</a>
     </div>
 </nav>
 
-
 <section class="hero">
-    <h1>Explore Student Projects</h1>
-    <p>Discover project ideas and find teammates to build them together.</p>
+    <span class="hero-tag">STUDENT COLLABORATION PLATFORM</span>
+
+    <h1>Explore Projects. <span>Build Together.</span></h1>
+
+    <p>
+        Discover exciting student projects, connect with talented teammates
+        and turn your ideas into meaningful experiences.
+    </p>
 </section>
 
 <main class="container">
 
+    <div class="section-heading">
+        <h2>Discover Projects</h2>
+        <p>Find a project that matches your interests and skills.</p>
+    </div>
+
     <div class="filters">
         <input type="text" id="searchInput"
-               placeholder="Search projects...">
+               placeholder="Search by project title or description...">
 
         <select id="categoryFilter">
             <option value="all">All Categories</option>
@@ -197,10 +349,8 @@
         </select>
     </div>
 
-    <p th:if="${message}"
-       th:text="${message}"
-       style="color: green; font-weight: bold;">
-    </p>
+    <div th:if="${message}" class="message"
+         th:text="${message}"></div>
 
     <div class="project-list" id="projectList">
 
@@ -217,14 +367,15 @@
                 Project Title
             </h2>
 
-            <p th:text="${project.description}">
+            <p class="description"
+               th:text="${project.description}">
                 Project Description
             </p>
 
-            <p>
-                <b>Required Members:</b>
+            <div class="member-info">
+                <strong>Required Team Members:</strong>
                 <span th:text="${project.requiredMembers}">4</span>
-            </p>
+            </div>
 
             <form th:action="@{/join-project}" method="post">
                 <input type="hidden"
@@ -232,7 +383,7 @@
                        th:value="${project.projectId}">
 
                 <button class="btn" type="submit">
-                    Join Team
+                    Join Team →
                 </button>
             </form>
 
@@ -240,12 +391,15 @@
 
     </div>
 
-    <p id="noResults">No projects found.</p>
+    <div id="noResults" class="empty-projects">
+        <h3>No Projects Found</h3>
+        <p>Try changing your search text or selecting another category.</p>
+    </div>
 
 </main>
 
 <footer>
-    <p>© 2026 TeamConnect | Student Project Collaboration Platform</p>
+    <p>© 2026 TeamConnect | Collaborate • Build • Grow</p>
 </footer>
 
 <script>
@@ -255,13 +409,11 @@
     const noResults = document.getElementById("noResults");
 
     function filterProjects() {
-
-        const searchText = searchInput.value.toLowerCase();
+        const searchText = searchInput.value.toLowerCase().trim();
         const selectedCategory = categoryFilter.value;
         let visibleCount = 0;
 
         projectCards.forEach(card => {
-
             const text = card.innerText.toLowerCase();
             const category = card.dataset.category;
 
@@ -272,7 +424,7 @@
                 category === selectedCategory;
 
             if (matchesSearch && matchesCategory) {
-                card.style.display = "block";
+                card.style.display = "flex";
                 visibleCount++;
             } else {
                 card.style.display = "none";

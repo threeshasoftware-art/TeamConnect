@@ -15,113 +15,290 @@
         }
 
         body {
-            background: #f4f6fb;
-            color: #222;
+            background: #f6f5ff;
+            color: #172554;
         }
 
         nav {
-            background: #172554;
+            background: white;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        nav h2 {
-            color: white;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 18px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
             font-weight: bold;
+            color: #172554;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #172554, #7c3aed);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .logo-name span {
+            color: #6d28d9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            color: #334155;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6d28d9;
+        }
+
+        .nav-links .logout {
+            background: #6d28d9;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
         }
 
         .container {
-            width: 86%;
-            max-width: 1100px;
-            margin: 35px auto;
+            width: 88%;
+            max-width: 1150px;
+            margin: 45px auto 65px;
         }
 
-        h1 {
-            color: #172554;
-            margin-bottom: 10px;
+        .page-heading {
+            margin-bottom: 30px;
         }
 
-        .subtitle {
-            color: #666;
-            margin-bottom: 25px;
+        .page-heading h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h1 span {
+            color: #6d28d9;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .project-count {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 9px 15px;
+            background: #ede9fe;
+            color: #5b21b6;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .project-card {
             background: white;
-            padding: 25px;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            box-shadow: 0 6px 22px rgba(55,40,100,0.07);
+            border: 1px solid #eeeaff;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(55,40,100,0.12);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .project-top h2 {
+            color: #5b21b6;
+            font-size: 23px;
+        }
+
+        .project-label {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
             margin-bottom: 22px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f8f7ff;
+            padding: 17px;
+            border: 1px solid #eee9ff;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
         }
 
-        .project-card h2 {
-            color: #1d4ed8;
-            margin-bottom: 12px;
+        .info-box small {
+            display: block;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-size: 12px;
         }
 
-        .project-card p {
-            margin: 9px 0;
-            line-height: 1.5;
+        .info-box strong {
+            color: #172554;
+            font-size: 15px;
+            overflow-wrap: anywhere;
         }
 
         .members {
-            margin-top: 20px;
-            padding: 16px;
-            background: #f1f5f9;
-            border-radius: 8px;
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8f7ff;
+            border-radius: 14px;
         }
 
         .members h3 {
             color: #172554;
-            margin-bottom: 12px;
+            margin-bottom: 17px;
+            font-size: 18px;
         }
 
         .member {
-            padding: 10px;
             background: white;
-            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #eee9ff;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .member:last-child {
+            margin-bottom: 0;
+        }
+
+        .member-name {
+            color: #6d28d9;
+            font-weight: bold;
             margin-bottom: 8px;
+        }
+
+        .member p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .no-members {
+            color: #64748b;
+            font-size: 14px;
         }
 
         .empty {
             background: white;
-            padding: 35px;
+            padding: 55px 25px;
             text-align: center;
-            border-radius: 10px;
-            color: #666;
+            border-radius: 18px;
+            box-shadow: 0 6px 22px rgba(55,40,100,0.07);
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .empty h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #64748b;
+            line-height: 1.6;
         }
 
         .button {
             display: inline-block;
-            margin-top: 18px;
-            padding: 10px 18px;
-            background: #1d4ed8;
+            margin-top: 22px;
+            padding: 13px 22px;
+            background: linear-gradient(135deg, #6d28d9, #7c3aed);
             color: white;
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        @media(max-width: 600px) {
+        .button:hover {
+            background: #4c1d95;
+            transform: translateY(-2px);
+        }
+
+        .bottom-action {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 750px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
             .container {
                 width: 92%;
+                margin-top: 30px;
             }
 
-            nav {
-                padding: 16px 5%;
+            .info-grid {
+                grid-template-columns: 1fr;
             }
 
-            nav a {
-                margin-left: 8px;
+            .page-heading h1 {
+                font-size: 28px;
+            }
+
+            .project-card {
+                padding: 20px;
             }
         }
     </style>
@@ -129,70 +306,86 @@
 
 <body>
 
-
 <nav>
-    <h2>TeamConnect</h2>
+    <div class="logo">
+        <div class="logo-icon">TC</div>
+        <div class="logo-name">Team<span>Connect</span></div>
+    </div>
 
-    <div>
+    <div class="nav-links">
         <a th:href="@{/}">Home</a>
         <a th:href="@{/projects}">Projects</a>
         <a th:href="@{/create-project}">Create Project</a>
-        <a th:href="@{/my-projects}">My Projects</a>
+        <a th:href="@{/my-projects}" class="active">My Projects</a>
         <a th:href="@{/profile}">Profile</a>
-        <a th:href="@{/logout}">Logout</a>
+        <a th:href="@{/logout}" class="logout">Logout →</a>
     </div>
 </nav>
 
+<main class="container">
 
-<div class="container">
+    <div class="page-heading">
+        <h1>My <span>Projects</span></h1>
+        <p>Manage your joined projects and connect with your team members.</p>
 
-    <h1>My Projects</h1>
-    <p class="subtitle">Projects you have joined and their team members.</p>
+        <div class="project-count">
+            Total Joined Projects:
+            <span th:text="${#lists.size(projects)}">0</span>
+        </div>
+    </div>
 
     <div th:if="${#lists.isEmpty(projects)}" class="empty">
+        <div class="empty-icon">📁</div>
         <h2>No Projects Joined Yet!</h2>
-        <p>Explore projects and join a team to see them here.</p>
-        <a th:href="@{/projects}" class="button">Explore Projects</a>
+        <p>Explore available projects and join a team to start collaborating.</p>
+        <a th:href="@{/projects}" class="button">Explore Projects →</a>
     </div>
 
     <div th:each="project : ${projects}" class="project-card">
 
-        <h2 th:text="${project.projectTitle}">Project Title</h2>
+        <div class="project-top">
+            <h2 th:text="${project.projectTitle}">Project Title</h2>
+            <span class="project-label">Team Project</span>
+        </div>
 
-        <p>
+        <p class="description">
             <strong>Description:</strong>
             <span th:text="${project.description}"></span>
         </p>
 
-        <p>
-            <strong>Category:</strong>
-            <span th:text="${project.category}"></span>
-        </p>
+        <div class="info-grid">
 
-        <p>
-            <strong>Required Members:</strong>
-            <span th:text="${project.requiredMembers}"></span>
-        </p>
+            <div class="info-box">
+                <small>Category</small>
+                <strong th:text="${project.category}"></strong>
+            </div>
 
-        <p>
-            <strong>Created By:</strong>
-            <span th:text="${project.createdBy}"></span>
-        </p>
+            <div class="info-box">
+                <small>Required Members</small>
+                <strong th:text="${project.requiredMembers}"></strong>
+            </div>
+
+            <div class="info-box">
+                <small>Created By (Student ID)</small>
+                <strong th:text="${project.createdBy}"></strong>
+            </div>
+
+        </div>
 
         <div class="members">
+
             <h3>Team Members</h3>
 
-            <div th:if="${#lists.isEmpty(teamMembersMap[project.projectId])}">
+            <div th:if="${#lists.isEmpty(teamMembersMap[project.projectId])}"
+                 class="no-members">
                 No team members found.
             </div>
 
             <div th:each="member : ${teamMembersMap[project.projectId]}"
                  class="member">
 
-                <p>
-                    <strong>Name:</strong>
-                    <span th:text="${member.fullName}"></span>
-                </p>
+                <div class="member-name"
+                     th:text="${member.fullName}">Student Name</div>
 
                 <p>
                     <strong>Email:</strong>
@@ -209,9 +402,11 @@
 
     </div>
 
-    <a th:href="@{/projects}" class="button">Explore More Projects</a>
+    <div class="bottom-action">
+        <a th:href="@{/projects}" class="button">Explore More Projects →</a>
+    </div>
 
-</div>
+</main>
 
 </body>
 </html>

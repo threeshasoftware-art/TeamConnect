@@ -1,9 +1,7 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<link rel="stylesheet" th:href="@{/css/style.css}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TeamConnect | Student Collaboration</title>
 
@@ -21,48 +19,79 @@ body {
 }
 
 nav {
-    height: 75px;
+    min-height: 82px;
     background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 8%;
-    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    padding: 12px 7%;
+    box-shadow: 0 3px 18px rgba(20,30,70,.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg,#182848,#6549d8);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #5145cd;
+    font-size: 24px;
+    font-weight: 800;
+    color: #182848;
+    letter-spacing: -.7px;
+}
+
+.logo span {
+    color: #6549d8;
 }
 
 nav a {
     text-decoration: none;
     color: #34405d;
-    margin-left: 28px;
-    font-size: 15px;
+    margin-left: 24px;
+    font-size: 14px;
     font-weight: 600;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #5145cd;
+    color: #6549d8;
 }
 
 .login-btn {
-    border: 1px solid #5145cd;
-    padding: 10px 20px;
-    border-radius: 7px;
+    background: #5145cd;
+    color: white !important;
+    padding: 12px 23px;
+    border-radius: 8px;
 }
 
+/* HERO SECTION WITH BACKGROUND IMAGE */
 .hero {
-    padding: 100px 8%;
-    background: linear-gradient(120deg, #182848, #5145cd);
+    padding: 95px 8%;
+    background:
+        linear-gradient(120deg, rgba(20,36,66,.88), rgba(81,69,205,.78)),
+        url('/teamconnect-hero.png') center/cover no-repeat;
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 40px;
-    min-height: 480px;
+    gap: 45px;
+    min-height: 510px;
 }
 
 .hero-content {
@@ -71,22 +100,24 @@ nav a:hover {
 
 .tag {
     display: inline-block;
-    background: rgba(255,255,255,.15);
-    padding: 9px 16px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 10px 17px;
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 1px;
     margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: 49px;
     line-height: 1.2;
     margin-bottom: 22px;
 }
 
 .hero p {
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.9;
     color: #e2e5ff;
     margin-bottom: 30px;
 }
@@ -95,9 +126,14 @@ nav a:hover {
     display: inline-block;
     text-decoration: none;
     padding: 14px 24px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: bold;
     margin: 5px 8px 5px 0;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
 }
 
 .primary {
@@ -114,68 +150,76 @@ nav a:hover {
     background: white;
     color: #17213c;
     padding: 30px;
-    border-radius: 16px;
-    width: 310px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    border-radius: 17px;
+    width: 340px;
+    flex-shrink: 0;
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
 }
 
 .hero-card h3 {
     margin-bottom: 20px;
     color: #5145cd;
+    font-size: 20px;
 }
 
 .mini-card {
-    background: #f2f3ff;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 9px;
+    background: #f4f3ff;
+    padding: 17px;
+    margin: 13px 0;
+    border-radius: 10px;
+    border-left: 4px solid #6549d8;
 }
 
 .mini-card strong {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
+    font-size: 14px;
 }
 
 .mini-card span {
-    font-size: 13px;
+    font-size: 12px;
     color: #68718a;
 }
 
 .section {
-    padding: 75px 8%;
+    padding: 78px 8%;
     text-align: center;
 }
 
 .section h2 {
     font-size: 32px;
     margin-bottom: 15px;
+    color: #182848;
 }
 
 .section-desc {
     color: #747d94;
-    margin-bottom: 40px;
+    margin-bottom: 42px;
+    line-height: 1.7;
 }
 
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
 }
 
 .feature {
     background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(20,30,70,.06);
     text-align: left;
     transition: .3s;
+    border: 1px solid #eef0f7;
 }
 
 .feature:hover {
     transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(50,40,130,.12);
 }
 
-.feature .emoji {
+.emoji {
     font-size: 30px;
     margin-bottom: 18px;
 }
@@ -187,42 +231,54 @@ nav a:hover {
 
 .feature p {
     color: #737b90;
-    line-height: 1.7;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
 .steps {
-    background: #eceeff;
+    background: #eeefff;
 }
 
 .step-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
 }
 
 .step {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20,30,70,.05);
 }
 
 .number {
-    width: 42px;
-    height: 42px;
-    background: #5145cd;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg,#5145cd,#8064ed);
     color: white;
-    border-radius: 50%;
+    border-radius: 13px;
     display: grid;
     place-items: center;
-    margin: 0 auto 15px;
+    margin: 0 auto 18px;
     font-weight: bold;
 }
 
+.step h3 {
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: #737b90;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
 .cta {
-    margin: 60px 8%;
-    padding: 55px 25px;
-    background: linear-gradient(120deg, #182848, #5145cd);
-    border-radius: 15px;
+    margin: 65px 8%;
+    padding: 60px 25px;
+    background: linear-gradient(120deg,#182848,#5145cd);
+    border-radius: 18px;
     color: white;
     text-align: center;
 }
@@ -233,27 +289,45 @@ nav a:hover {
 }
 
 .cta p {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     color: #e2e5ff;
+    line-height: 1.7;
 }
 
 footer {
     background: #121b34;
     color: white;
-    padding: 30px 8%;
+    padding: 35px 8%;
     text-align: center;
+}
+
+footer h3 {
+    font-size: 23px;
 }
 
 footer p {
     color: #b9c0d5;
-    margin-top: 10px;
-    font-size: 14px;
+    margin-top: 12px;
+    font-size: 13px;
 }
 
-@media(max-width: 850px) {
+@media(max-width:850px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        display: inline-block;
+        padding: 7px 0;
+    }
+
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 70px 7%;
     }
 
     .hero-card {
@@ -261,37 +335,130 @@ footer p {
         max-width: 400px;
     }
 
-    .feature-grid, .step-grid {
-        grid-template-columns: 1fr;
-    }
-
-    nav {
-        height: auto;
-        padding: 20px;
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav a {
-        margin: 0 7px;
-    }
-
     .hero h1 {
         font-size: 36px;
     }
+
+    .feature-grid,.step-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    nav a {
+        font-size: 12px;
+        margin: 0 5px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+}
+
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, #172554, #7c3aed);
+    color: white;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #7c3aed;
+}
+
+.nav-links .register-btn,
+.nav-links .logout-btn {
+    background: #6d28d9;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+}
+
+.nav-links .register-btn:hover,
+.nav-links .logout-btn:hover {
+    background: #4c1d95;
+    color: white;
+}
+.logo .logo-img {
+    width: 160px !important;
+    height: 50px !important;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">TeamConnect</div>
-    <div>
-        <a href="./index.html">Home</a>
-        <a href="./projects.html">Explore Projects</a>
-        <a href="./register.html">Register</a>
-        <a href="./login.html" class="login-btn">Login</a>
+<nav class="navbar">
+    <div class="logo">
+    <img src="/teamconnect-logo.png"
+         alt="TeamConnect Logo"
+         class="logo-img">
+    <span>TeamConnect</span>
+</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/projects}">Projects</a>
+
+        <th:block th:if="${session.loggedInEmail != null}">
+            <a th:href="@{/create-project}">Create Project</a>
+            <a th:href="@{/my-projects}">My Projects</a>
+            <a th:href="@{/profile}">Profile</a>
+            <a th:href="@{/logout}" class="logout-btn">Logout</a>
+        </th:block>
+
+        <th:block th:unless="${session.loggedInEmail != null}">
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}" class="register-btn">Register</a>
+        </th:block>
     </div>
 </nav>
 
@@ -307,11 +474,11 @@ footer p {
             Your next great project starts here.
         </p>
 
-        <a href="./projects.html" class="btn primary">
+        <a th:href="@{/projects}" class="btn primary">
             Explore Projects →
         </a>
 
-        <a href="./register.html" class="btn secondary">
+        <a th:href="@{/register}" class="btn secondary">
             Get Started
         </a>
     </div>
@@ -343,7 +510,6 @@ footer p {
     </p>
 
     <div class="feature-grid">
-
         <div class="feature">
             <div class="emoji">🔍</div>
             <h3>Explore Projects</h3>
@@ -361,7 +527,6 @@ footer p {
             <h3>Share Your Skills</h3>
             <p>Showcase your technical skills and learn through collaboration.</p>
         </div>
-
     </div>
 </section>
 
@@ -370,7 +535,6 @@ footer p {
     <p class="section-desc">Three simple steps to start collaborating.</p>
 
     <div class="step-grid">
-
         <div class="step">
             <div class="number">1</div>
             <h3>Create Account</h3>
@@ -388,14 +552,13 @@ footer p {
             <h3>Build Your Team</h3>
             <p>Connect with other students and start collaborating.</p>
         </div>
-
     </div>
 </section>
 
 <section class="cta">
     <h2>Ready to Start Your Next Project?</h2>
     <p>Join TeamConnect and turn your ideas into real projects.</p>
-    <a href="./register.html" class="btn primary">Join TeamConnect →</a>
+    <a th:href="@{/register}" class="btn primary">Join TeamConnect →</a>
 </section>
 
 <footer>
@@ -406,3 +569,7 @@ footer p {
 
 </body>
 </html>
+
+
+
+

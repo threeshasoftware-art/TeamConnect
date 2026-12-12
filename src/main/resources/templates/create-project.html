@@ -8,119 +8,362 @@
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
             font-family: Arial, sans-serif;
         }
 
         body {
-            margin: 0;
-            background: #f4f6fb;
+            background: #f6f5ff;
+            color: #172554;
         }
 
         nav {
-            background: #172554;
+            background: white;
             padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        nav a {
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #172554, #7c3aed);
             color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .logo-name {
+            color: #172554;
+        }
+
+        .logo-name span {
+            color: #6d28d9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #334155;
             text-decoration: none;
-            margin-right: 22px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6d28d9;
+        }
+
+        .nav-links .logout {
+            background: #6d28d9;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 span {
+            color: #6d28d9;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         .container {
-            max-width: 650px;
-            margin: 40px auto;
+            max-width: 720px;
+            width: 90%;
+            margin: 25px auto 65px;
             background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #ddd;
+            padding: 38px;
+            border-radius: 19px;
+            box-shadow: 0 8px 30px rgba(55,40,100,0.08);
+            border: 1px solid #eee9ff;
         }
 
-        h1 {
+        .form-heading {
+            margin-bottom: 28px;
+        }
+
+        .form-heading h2 {
+            font-size: 21px;
             color: #172554;
-            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
         }
 
         label {
             display: block;
-            margin: 17px 0 7px;
+            margin-bottom: 9px;
+            color: #334155;
             font-weight: bold;
+            font-size: 14px;
         }
 
-        input, textarea, select {
+        .required {
+            color: #dc2626;
+        }
+
+        input,
+        textarea,
+        select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 14px 15px;
+            border: 1px solid #ddd6fe;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 14px;
+            color: #172554;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
         }
 
         textarea {
-            min-height: 110px;
+            min-height: 130px;
             resize: vertical;
+            line-height: 1.6;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 7px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button,
+        .cancel-btn {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
         }
 
         button {
-            margin-top: 22px;
-            padding: 12px 22px;
-            background: #1d4ed8;
+            flex: 1;
             color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
+            background: linear-gradient(135deg, #6d28d9, #7c3aed);
         }
 
         button:hover {
+            background: #4c1d95;
+        }
+
+        .cancel-btn {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .cancel-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f1edff;
+            color: #5b21b6;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
             background: #172554;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 24px 15px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                width: 92%;
+                padding: 24px 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
 
-
 <nav>
-    <a th:href="@{/}">Home</a>
-    <a th:href="@{/projects}">Projects</a>
-    <a th:href="@{/create-project}">Create Project</a>
-    <a th:href="@{/my-projects}">My Projects</a>
-    <a th:href="@{/profile}">Profile</a>
-    <a th:href="@{/logout}">Logout</a>
+    <div class="logo">
+        <div class="logo-icon">TC</div>
+        <div class="logo-name">Team<span>Connect</span></div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/create-project}" class="active">Create Project</a>
+        <a th:href="@{/my-projects}">My Projects</a>
+        <a th:href="@{/profile}">Profile</a>
+        <a th:href="@{/logout}" class="logout">Logout →</a>
+    </div>
 </nav>
 
+<header class="page-header">
+    <h1>Create Your <span>Project</span></h1>
+    <p>Share your idea, find teammates and start building something together.</p>
+</header>
 
-<div class="container">
+<main class="container">
 
-    <h1>Create New Project</h1>
+    <div class="form-heading">
+        <h2>Project Information</h2>
+        <p>Fill in the details below to publish your student project.</p>
+    </div>
 
     <form th:action="@{/create-project}" method="post">
 
-        <label>Project Title</label>
-        <input type="text" name="projectTitle" required maxlength="150">
+        <div class="form-group">
+            <label for="projectTitle">
+                Project Title <span class="required">*</span>
+            </label>
+            <input type="text"
+                   id="projectTitle"
+                   name="projectTitle"
+                   placeholder="Enter your project title"
+                   required
+                   maxlength="150">
+        </div>
 
-        <label>Description</label>
-        <textarea name="description" required></textarea>
+        <div class="form-group">
+            <label for="description">
+                Project Description <span class="required">*</span>
+            </label>
+            <textarea id="description"
+                      name="description"
+                      placeholder="Describe your project idea, goals and features..."
+                      required></textarea>
+            <span class="hint">Explain what your project is about.</span>
+        </div>
 
-        <label>Category</label>
-        <select name="category" required>
-            <option value="">Select Category</option>
-            <option value="Web Development">Web Development</option>
-            <option value="Artificial Intelligence">Artificial Intelligence</option>
-            <option value="Software Testing">Software Testing</option>
-            <option value="Data Science">Data Science</option>
-            <option value="Cloud Computing">Cloud Computing</option>
-            <option value="Other">Other</option>
-        </select>
+        <div class="form-group">
+            <label for="category">
+                Project Category <span class="required">*</span>
+            </label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Software Testing">Software Testing</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
 
-        <label>Required Members</label>
-        <input type="number" name="requiredMembers"
-               min="1" max="50" required>
+        <div class="form-group">
+            <label for="requiredMembers">
+                Required Team Members <span class="required">*</span>
+            </label>
+            <input type="number"
+                   id="requiredMembers"
+                   name="requiredMembers"
+                   placeholder="Example: 4"
+                   min="1"
+                   max="50"
+                   required>
+            <span class="hint">Enter the total team size required for this project.</span>
+        </div>
 
-        <button type="submit">Create Project</button>
+        <div class="form-actions">
+            <button type="submit">Create Project →</button>
+            <a th:href="@{/projects}" class="cancel-btn">Cancel</a>
+        </div>
 
     </form>
 
-</div>
+    <div class="note">
+        <strong>Tip:</strong> Write a clear project description so other
+        students can understand your idea and decide to join your team.
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 TeamConnect | Collaborate • Build • Grow</p>
+</footer>
 
 </body>
 </html>
