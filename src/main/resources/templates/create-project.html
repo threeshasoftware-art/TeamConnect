@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project | TeamConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+        }
+
+        nav {
+            background: #172554;
+            padding: 18px 7%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 22px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/projects}">Projects</a>
+    <a th:href="@{/create-project}">Create Project</a>
+    <a th:href="@{/my-projects}">My Projects</a>
+    <a th:href="@{/profile}">Profile</a>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+
+<div class="container">
+
+    <h1>Create New Project</h1>
+
+    <form th:action="@{/create-project}" method="post">
+
+        <label>Project Title</label>
+        <input type="text" name="projectTitle" required maxlength="150">
+
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Software Testing">Software Testing</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Required Members</label>
+        <input type="number" name="requiredMembers"
+               min="1" max="50" required>
+
+        <button type="submit">Create Project</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

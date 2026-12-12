@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | TeamConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        nav {
+            background: #172554;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .project-card h2 {
+            color: #1d4ed8;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            margin: 9px 0;
+            line-height: 1.5;
+        }
+
+        .members {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .members h3 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .member {
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 18px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav>
+    <h2>TeamConnect</h2>
+
+    <div>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/create-project}">Create Project</a>
+        <a th:href="@{/my-projects}">My Projects</a>
+        <a th:href="@{/profile}">Profile</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <h1>My Projects</h1>
+    <p class="subtitle">Projects you have joined and their team members.</p>
+
+    <div th:if="${#lists.isEmpty(projects)}" class="empty">
+        <h2>No Projects Joined Yet!</h2>
+        <p>Explore projects and join a team to see them here.</p>
+        <a th:href="@{/projects}" class="button">Explore Projects</a>
+    </div>
+
+    <div th:each="project : ${projects}" class="project-card">
+
+        <h2 th:text="${project.projectTitle}">Project Title</h2>
+
+        <p>
+            <strong>Description:</strong>
+            <span th:text="${project.description}"></span>
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            <span th:text="${project.category}"></span>
+        </p>
+
+        <p>
+            <strong>Required Members:</strong>
+            <span th:text="${project.requiredMembers}"></span>
+        </p>
+
+        <p>
+            <strong>Created By:</strong>
+            <span th:text="${project.createdBy}"></span>
+        </p>
+
+        <div class="members">
+            <h3>Team Members</h3>
+
+            <div th:if="${#lists.isEmpty(teamMembersMap[project.projectId])}">
+                No team members found.
+            </div>
+
+            <div th:each="member : ${teamMembersMap[project.projectId]}"
+                 class="member">
+
+                <p>
+                    <strong>Name:</strong>
+                    <span th:text="${member.fullName}"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span th:text="${member.email}"></span>
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    <span th:text="${member.department}"></span>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <a th:href="@{/projects}" class="button">Explore More Projects</a>
+
+</div>
+
+</body>
+</html>

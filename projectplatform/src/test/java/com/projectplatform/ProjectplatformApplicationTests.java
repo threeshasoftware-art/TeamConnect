@@ -1,0 +1,13 @@
+package com.projectplatform;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ProjectplatformApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

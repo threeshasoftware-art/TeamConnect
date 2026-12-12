@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join TeamConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #252b50;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #5145cd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 20px;
+            background: #e9eaff;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #666;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #ddd;
+        }
+
+        .form-container h2 {
+            margin-bottom: 10px;
+        }
+
+        .form-container > p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .btn {
+            grid-column: 1 / -1;
+            padding: 14px;
+            background: #5145cd;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #3930a0;
+        }
+
+        #message {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #182848;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full, .btn, #message {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">TeamConnect</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/projects">Projects</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Join TeamConnect</h1>
+        <p>Create your student account and start collaborating.</p>
+    </section>
+
+    <div class="form-container">
+        <h2>Create Student Account</h2>
+        <p>Enter your details to join the student collaboration platform.</p>
+
+        <form id="registerForm" action="/register" method="post">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" name="fullName"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>Department *</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option>Information Technology</option>
+                    <option>Computer Science</option>
+                    <option>Electronics and Communication</option>
+                    <option>Electrical and Electronics</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Create Password *</label>
+                <input type="password" name="password"
+                       id="password" placeholder="Enter password"
+                       required minlength="8">
+            </div>
+
+            <div class="field">
+                <label>Confirm Password *</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm password" required minlength="8">
+            </div>
+
+            <button type="submit" class="btn">Create Account</button>
+
+            <p id="message" role="alert"
+   th:if="${message != null}"
+   th:text="${message}"
+   style="color: green; font-weight: bold;">
+</p>
+
+        </form>
+    </div>
+
+    <footer>
+        <p>© 2026 TeamConnect | Student Project Collaboration Platform</p>
+    </footer>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("message");
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                message.style.color = "red";
+                message.textContent = "Passwords do not match!";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+

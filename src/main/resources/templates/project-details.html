@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | TeamConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        nav {
+            background: #172554;
+            padding: 18px 7%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .detail {
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 20px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/projects}">Projects</a>
+    <a th:href="@{/create-project}">Create Project</a>
+    <a th:href="@{/my-projects}">My Projects</a>
+    <a th:href="@{/profile}">Profile</a>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+
+<div class="container">
+
+    <h1 th:text="${project.projectTitle}">Project Title</h1>
+
+    <div class="detail">
+        <strong>Description:</strong>
+        <span th:text="${project.description}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Category:</strong>
+        <span th:text="${project.category}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Required Members:</strong>
+        <span th:text="${project.requiredMembers}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Created By:</strong>
+        <span th:text="${project.createdBy}"></span>
+    </div>
+
+    <a th:href="@{/projects}" class="back">Back to Projects</a>
+
+</div>
+
+</body>
+</html>

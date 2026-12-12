@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Projects | TeamConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7ff;
+            color: #222;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #5145cd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav .logout {
+            color: #d32f2f;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            background: #e9eaff;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #242c55;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .project-card h2 {
+            color: #343b70;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .project-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e9eaff;
+            color: #5145cd;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #5145cd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #3930a0;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            color: #777;
+            margin-top: 30px;
+        }
+
+        footer {
+            background: #182848;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav>
+    <div class="logo">TeamConnect</div>
+    <div>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/create-project}">Create Project</a>
+        <a th:href="@{/my-projects}">My Projects</a>
+        <a th:href="@{/profile}">Profile</a>
+        <a th:href="@{/logout}" class="logout">Logout</a>
+    </div>
+</nav>
+
+
+<section class="hero">
+    <h1>Explore Student Projects</h1>
+    <p>Discover project ideas and find teammates to build them together.</p>
+</section>
+
+<main class="container">
+
+    <div class="filters">
+        <input type="text" id="searchInput"
+               placeholder="Search projects...">
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="web development">Web Development</option>
+            <option value="artificial intelligence">Artificial Intelligence</option>
+            <option value="software testing">Software Testing</option>
+        </select>
+    </div>
+
+    <p th:if="${message}"
+       th:text="${message}"
+       style="color: green; font-weight: bold;">
+    </p>
+
+    <div class="project-list" id="projectList">
+
+        <div class="project-card"
+             th:each="project : ${projects}"
+             th:attr="data-category=${project.category != null ? #strings.toLowerCase(project.category) : ''}">
+
+            <span class="category"
+                  th:text="${project.category}">
+                Category
+            </span>
+
+            <h2 th:text="${project.projectTitle}">
+                Project Title
+            </h2>
+
+            <p th:text="${project.description}">
+                Project Description
+            </p>
+
+            <p>
+                <b>Required Members:</b>
+                <span th:text="${project.requiredMembers}">4</span>
+            </p>
+
+            <form th:action="@{/join-project}" method="post">
+                <input type="hidden"
+                       name="projectId"
+                       th:value="${project.projectId}">
+
+                <button class="btn" type="submit">
+                    Join Team
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <p id="noResults">No projects found.</p>
+
+</main>
+
+<footer>
+    <p>© 2026 TeamConnect | Student Project Collaboration Platform</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const projectCards = document.querySelectorAll(".project-card");
+    const noResults = document.getElementById("noResults");
+
+    function filterProjects() {
+
+        const searchText = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+
+            const text = card.innerText.toLowerCase();
+            const category = card.dataset.category;
+
+            const matchesSearch = text.includes(searchText);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterProjects);
+    categoryFilter.addEventListener("change", filterProjects);
+
+    filterProjects();
+</script>
+
+</body>
+</html>

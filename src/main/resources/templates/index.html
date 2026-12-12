@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamConnect | Student Collaboration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f8fc;
+    color: #17213c;
+}
+
+nav {
+    height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #5145cd;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34405d;
+    margin-left: 28px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #5145cd;
+}
+
+.login-btn {
+    border: 1px solid #5145cd;
+    padding: 10px 20px;
+    border-radius: 7px;
+}
+
+.hero {
+    padding: 100px 8%;
+    background: linear-gradient(120deg, #182848, #5145cd);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    min-height: 480px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e2e5ff;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 5px 8px 5px 0;
+}
+
+.primary {
+    background: #00c9a7;
+    color: #10233f;
+}
+
+.secondary {
+    border: 1px solid white;
+    color: white;
+}
+
+.hero-card {
+    background: white;
+    color: #17213c;
+    padding: 30px;
+    border-radius: 16px;
+    width: 310px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.hero-card h3 {
+    margin-bottom: 20px;
+    color: #5145cd;
+}
+
+.mini-card {
+    background: #f2f3ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 9px;
+}
+
+.mini-card strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mini-card span {
+    font-size: 13px;
+    color: #68718a;
+}
+
+.section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: #747d94;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    text-align: left;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+}
+
+.feature .emoji {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: #5145cd;
+}
+
+.feature p {
+    color: #737b90;
+    line-height: 1.7;
+}
+
+.steps {
+    background: #eceeff;
+}
+
+.step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.number {
+    width: 42px;
+    height: 42px;
+    background: #5145cd;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    font-weight: bold;
+}
+
+.cta {
+    margin: 60px 8%;
+    padding: 55px 25px;
+    background: linear-gradient(120deg, #182848, #5145cd);
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 20px;
+    color: #e2e5ff;
+}
+
+footer {
+    background: #121b34;
+    color: white;
+    padding: 30px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #b9c0d5;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .feature-grid, .step-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">TeamConnect</div>
+    <div>
+        <a href="./index.html">Home</a>
+        <a href="./projects.html">Explore Projects</a>
+        <a href="./register.html">Register</a>
+        <a href="./login.html" class="login-btn">Login</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">STUDENT COLLABORATION PLATFORM</span>
+
+        <h1>Build Projects Together. Grow Together.</h1>
+
+        <p>
+            Discover exciting project ideas, connect with talented
+            students and form teams to turn your ideas into reality.
+            Your next great project starts here.
+        </p>
+
+        <a href="./projects.html" class="btn primary">
+            Explore Projects →
+        </a>
+
+        <a href="./register.html" class="btn secondary">
+            Get Started
+        </a>
+    </div>
+
+    <div class="hero-card">
+        <h3>Discover Opportunities</h3>
+
+        <div class="mini-card">
+            <strong>Student Management System</strong>
+            <span>Web Development · Java</span>
+        </div>
+
+        <div class="mini-card">
+            <strong>AI Student Assistant</strong>
+            <span>Artificial Intelligence · Python</span>
+        </div>
+
+        <div class="mini-card">
+            <strong>Bug Tracking System</strong>
+            <span>Software Testing · Selenium</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Everything You Need to Collaborate</h2>
+    <p class="section-desc">
+        Find the right opportunities and work with the right people.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="emoji">🔍</div>
+            <h3>Explore Projects</h3>
+            <p>Discover project ideas across different domains and technologies.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">👥</div>
+            <h3>Find Team Members</h3>
+            <p>Connect with students who share your interests and project goals.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">💡</div>
+            <h3>Share Your Skills</h3>
+            <p>Showcase your technical skills and learn through collaboration.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section steps">
+    <h2>How TeamConnect Works</h2>
+    <p class="section-desc">Three simple steps to start collaborating.</p>
+
+    <div class="step-grid">
+
+        <div class="step">
+            <div class="number">1</div>
+            <h3>Create Account</h3>
+            <p>Register as a student and introduce your skills.</p>
+        </div>
+
+        <div class="step">
+            <div class="number">2</div>
+            <h3>Explore Projects</h3>
+            <p>Search for projects that match your interests.</p>
+        </div>
+
+        <div class="step">
+            <div class="number">3</div>
+            <h3>Build Your Team</h3>
+            <p>Connect with other students and start collaborating.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to Start Your Next Project?</h2>
+    <p>Join TeamConnect and turn your ideas into real projects.</p>
+    <a href="./register.html" class="btn primary">Join TeamConnect →</a>
+</section>
+
+<footer>
+    <h3>TeamConnect</h3>
+    <p>Student Project Collaboration and Team Formation Platform</p>
+    <p>© 2026 TeamConnect. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
